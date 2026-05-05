@@ -58,7 +58,7 @@ export default function ListPage() {
 
   // State
   const [newItemName, setNewItemName] = useState("");
-  const [sortMode, setSortMode] = useState<SortMode>("category");
+  const [sortMode, setSortMode] = useState<SortMode>("alpha");
   const [editingItemId, setEditingItemId] = useState<number | null>(null);
   const [editValue, setEditValue] = useState("");
 
