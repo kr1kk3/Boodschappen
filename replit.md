@@ -1,27 +1,69 @@
-# Workspace
+# Boodschappenlijst
 
-## Overview
+Een gedeelde boodschappenlijst-app voor koppels en gezinnen. Meerdere lijsten, automatische categorisering, real-time synchronisatie via polling, en de mogelijkheid om producten tussen lijsten te verplaatsen of kopiëren.
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+## Run & Operate
+
+- `pnpm run typecheck` — typecheck alle packages
+- `pnpm run build` — typecheck + build
+- `pnpm --filter @workspace/api-spec run codegen` — regenereer API hooks en Zod schemas
+- `pnpm --filter @workspace/db run push` — push DB schema (dev only)
+- `pnpm --filter @workspace/api-server run dev` — run API server lokaal
+
+Vereiste env vars: `DATABASE_URL`, `SESSION_SECRET`, `PORT`, `BASE_PATH`
 
 ## Stack
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
+- **Monorepo**: pnpm workspaces
+- **Node.js**: 24
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
+- **Validatie**: Zod (zod/v4), drizzle-zod
+- **API codegen**: Orval (vanuit OpenAPI spec)
+- **Frontend**: React + Vite (wouter routing, TanStack Query)
 - **Build**: esbuild (CJS bundle)
 
-## Key Commands
+## Where things live
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (single source of truth)
+- `lib/db/src/schema/` — DB tabellen: lists, categories, items
+- `artifacts/api-server/src/routes/` — Express routes (lists, categories, items, health)
+- `artifacts/api-server/src/lib/categorize.ts` — Dutch keyword-based auto-categorisatie
+- `artifacts/boodschappen/src/` — React frontend
+- `lib/api-client-react/src/generated/` — gegenereerde React Query hooks
+- `lib/api-zod/src/generated/` — gegenereerde Zod schemas
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+## Architecture decisions
+
+- **Geen winkel-per-product**: aparte lijsten per winkel (Aldi, AH, etc.) in plaats van winkel-attribuut per product
+- **Auto-categorisatie**: Dutch keyword lookup in `categorize.ts`, overschrijfbaar per product
+- **Categorieën zijn globaal**: gedeeld across alle lijsten, editeerbaar
+- **Real-time sync via polling**: frontend pollt elke 3s (refetchInterval) voor shared list sync
+- **Move/copy**: items verplaatsen of kopiëren tussen lijsten via POST /items/:id/transfer
+
+## Product
+
+- Meerdere boodschappenlijsten aanmaken, hernoemen en verwijderen
+- Producten toevoegen met automatische categoriebepaling (Dutch keywords)
+- Sorteren op naam of categorie (niet-afgevinkte items)
+- Afgevinkte items altijd onderaan, lichtgrijs, alfabetisch gesorteerd
+- Producten verplaatsen of kopiëren naar een andere lijst
+- Iedereen met de link kan lijsten bekijken en bewerken
+
+## User preferences
+
+- App volledig in het Nederlands (UI, labels, lege-staten, foutmeldingen)
+- Geen emojis in de UI
+- Geen winkel-attribuut per product (aparte lijsten per winkel)
+
+## Gotchas
+
+- Na wijziging in `openapi.yaml`: altijd codegen opnieuw draaien
+- `lib/api-zod/src/index.ts` mag alleen `export * from "./generated/api"` bevatten (orval genereert anders conflicten)
+- `orval.config.ts`: `indexFiles: false` en geen `schemas` optie voor zod output
+
+## Pointers
+
+- `.local/skills/pnpm-workspace/references/openapi.md` — OpenAPI + codegen
+- `.local/skills/pnpm-workspace/references/server.md` — Express route conventies
+- `.local/skills/pnpm-workspace/references/db.md` — Drizzle schema
