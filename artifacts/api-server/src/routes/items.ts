@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { eq } from "drizzle-orm";
-import { db, itemsTable, listsTable, categoriesTable } from "@workspace/db";
+import { db, itemsTable, listsTable, categoriesTable, purchaseHistoryTable } from "@workspace/db";
 import {
   GetItemsParams,
   CreateItemParams,
@@ -138,6 +138,8 @@ router.patch("/items/:id", async (req, res): Promise<void> => {
   if (parsed.data.checked !== undefined) updateData.checked = parsed.data.checked;
   if (parsed.data.categoryId !== undefined) updateData.categoryId = parsed.data.categoryId;
 
+  const [before] = await db.select().from(itemsTable).where(eq(itemsTable.id, params.data.id));
+
   const [updated] = await db
     .update(itemsTable)
     .set(updateData)
@@ -147,6 +149,19 @@ router.patch("/items/:id", async (req, res): Promise<void> => {
   if (!updated) {
     res.status(404).json({ error: "Product niet gevonden" });
     return;
+  }
+
+  if (parsed.data.checked === true && before && !before.checked) {
+    const [list] = await db.select().from(listsTable).where(eq(listsTable.id, updated.listId));
+    const [cat] = updated.categoryId
+      ? await db.select().from(categoriesTable).where(eq(categoriesTable.id, updated.categoryId))
+      : [];
+    await db.insert(purchaseHistoryTable).values({
+      itemName: updated.name,
+      categoryName: cat?.name ?? null,
+      listId: updated.listId,
+      listName: list?.name ?? "Onbekend",
+    });
   }
 
   const result = await getItemWithCategory(updated.id);

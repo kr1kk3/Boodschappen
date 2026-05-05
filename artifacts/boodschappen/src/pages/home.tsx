@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { format } from "date-fns";
 import { nl } from "date-fns/locale";
 import { Plus, Trash2, ShoppingBasket } from "lucide-react";
@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { data: lists, isLoading } = useGetLists({ query: { refetchInterval: 3000, queryKey: getGetListsQueryKey() } });
   const createList = useCreateList();
@@ -49,11 +50,29 @@ export default function Home() {
 
   return (
     <Layout>
-      <header className="mb-8 flex items-center gap-3">
-        <div className="bg-primary/10 p-3 rounded-2xl text-primary">
-          <ShoppingBasket size={28} />
+      <header className="mb-6 flex flex-col gap-6">
+        <div className="flex items-center gap-3">
+          <div className="bg-primary/10 p-3 rounded-2xl text-primary">
+            <ShoppingBasket size={28} />
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">Boodschappen</h1>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Boodschappen</h1>
+
+        <div className="flex p-1 bg-muted rounded-xl w-full max-w-sm">
+          <Button 
+            variant="default" 
+            className="flex-1 rounded-lg shadow-sm"
+          >
+            Lijsten
+          </Button>
+          <Button 
+            variant="ghost" 
+            className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
+            onClick={() => setLocation("/statistieken")}
+          >
+            Statistieken
+          </Button>
+        </div>
       </header>
 
       <form onSubmit={handleCreateList} className="flex gap-2 mb-8">

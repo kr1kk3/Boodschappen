@@ -16,6 +16,8 @@ tags:
     description: Category operations
   - name: items
     description: Item operations
+  - name: stats
+    description: Statistics operations
 paths:
   /healthz:
     get:
@@ -332,6 +334,94 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /stats/overview:
+    get:
+      operationId: getStatsOverview
+      tags: [stats]
+      summary: Get statistics overview
+      responses:
+        "200":
+          description: Overview statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsOverview"
+
+  /stats/top-products:
+    get:
+      operationId: getTopProducts
+      tags: [stats]
+      summary: Get most purchased products
+      responses:
+        "200":
+          description: Top products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductStat"
+
+  /stats/products:
+    get:
+      operationId: getAllProductStats
+      tags: [stats]
+      summary: Get all products with full statistics
+      responses:
+        "200":
+          description: All product stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductStat"
+
+  /stats/categories:
+    get:
+      operationId: getCategoryStats
+      tags: [stats]
+      summary: Get purchase statistics per category
+      responses:
+        "200":
+          description: Category stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryStat"
+
+  /stats/weekdays:
+    get:
+      operationId: getWeekdayStats
+      tags: [stats]
+      summary: Get purchase distribution by day of week
+      responses:
+        "200":
+          description: Weekday stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/WeekdayStat"
+
+  /stats/not-recently-bought:
+    get:
+      operationId: getNotRecentlyBought
+      tags: [stats]
+      summary: Get products not bought recently
+      responses:
+        "200":
+          description: Products not recently bought
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NotRecentlyBoughtStat"
+
 components:
   schemas:
     HealthStatus:
@@ -468,3 +558,93 @@ components:
       required:
         - targetListId
         - action
+
+    StatsOverview:
+      type: object
+      properties:
+        totalChecked:
+          type: integer
+        uniqueProducts:
+          type: integer
+        favoriteCategory:
+          type: ["string", "null"]
+        lastShoppingDate:
+          type: ["string", "null"]
+          format: date-time
+        weeklyAverage:
+          type: number
+        totalLists:
+          type: integer
+      required:
+        - totalChecked
+        - uniqueProducts
+        - favoriteCategory
+        - lastShoppingDate
+        - weeklyAverage
+        - totalLists
+
+    ProductStat:
+      type: object
+      properties:
+        name:
+          type: string
+        categoryName:
+          type: ["string", "null"]
+        count:
+          type: integer
+        lastCheckedAt:
+          type: string
+          format: date-time
+        lists:
+          type: array
+          items:
+            type: string
+      required:
+        - name
+        - categoryName
+        - count
+        - lastCheckedAt
+        - lists
+
+    CategoryStat:
+      type: object
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+        percentage:
+          type: number
+      required:
+        - name
+        - count
+        - percentage
+
+    WeekdayStat:
+      type: object
+      properties:
+        day:
+          type: string
+        count:
+          type: integer
+      required:
+        - day
+        - count
+
+    NotRecentlyBoughtStat:
+      type: object
+      properties:
+        name:
+          type: string
+        categoryName:
+          type: ["string", "null"]
+        lastCheckedAt:
+          type: string
+          format: date-time
+        daysSince:
+          type: integer
+      required:
+        - name
+        - categoryName
+        - lastCheckedAt
+        - daysSince

@@ -40,6 +40,7 @@ Vereiste env vars: `DATABASE_URL`, `SESSION_SECRET`, `PORT`, `BASE_PATH`
 - **Categorieën zijn globaal**: gedeeld across alle lijsten, editeerbaar
 - **Real-time sync via polling**: frontend pollt elke 3s (refetchInterval) voor shared list sync
 - **Move/copy**: items verplaatsen of kopiëren tussen lijsten via POST /items/:id/transfer
+- **Purchase history**: elke check-off schrijft een snapshot naar `purchase_history` (naam, categorie, lijst, tijdstip); stats routes lezen hieruit
 
 ## Product
 
@@ -49,6 +50,8 @@ Vereiste env vars: `DATABASE_URL`, `SESSION_SECRET`, `PORT`, `BASE_PATH`
 - Afgevinkte items altijd onderaan, lichtgrijs, alfabetisch gesorteerd
 - Producten verplaatsen of kopiëren naar een andere lijst
 - Iedereen met de link kan lijsten bekijken en bewerken
+- Statistiekentab met overzicht (KPI-kaarten, top 5, weekdagverdeling, categoriegrafieken) en alle-producten-detailweergave
+- "Lang niet gekocht" sectie voor producten ouder dan 14 dagen
 
 ## User preferences
 

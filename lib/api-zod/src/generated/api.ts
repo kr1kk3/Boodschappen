@@ -196,3 +196,75 @@ export const DeleteCategoryParams = zod.object({
 })
 
 
+/**
+ * @summary Get statistics overview
+ */
+export const GetStatsOverviewResponse = zod.object({
+  "totalChecked": zod.number(),
+  "uniqueProducts": zod.number(),
+  "favoriteCategory": zod.string().nullable(),
+  "lastShoppingDate": zod.coerce.date().nullable(),
+  "weeklyAverage": zod.number(),
+  "totalLists": zod.number()
+})
+
+
+/**
+ * @summary Get most purchased products
+ */
+export const GetTopProductsResponseItem = zod.object({
+  "name": zod.string(),
+  "categoryName": zod.string().nullable(),
+  "count": zod.number(),
+  "lastCheckedAt": zod.coerce.date(),
+  "lists": zod.array(zod.string())
+})
+export const GetTopProductsResponse = zod.array(GetTopProductsResponseItem)
+
+
+/**
+ * @summary Get all products with full statistics
+ */
+export const GetAllProductStatsResponseItem = zod.object({
+  "name": zod.string(),
+  "categoryName": zod.string().nullable(),
+  "count": zod.number(),
+  "lastCheckedAt": zod.coerce.date(),
+  "lists": zod.array(zod.string())
+})
+export const GetAllProductStatsResponse = zod.array(GetAllProductStatsResponseItem)
+
+
+/**
+ * @summary Get purchase statistics per category
+ */
+export const GetCategoryStatsResponseItem = zod.object({
+  "name": zod.string(),
+  "count": zod.number(),
+  "percentage": zod.number()
+})
+export const GetCategoryStatsResponse = zod.array(GetCategoryStatsResponseItem)
+
+
+/**
+ * @summary Get purchase distribution by day of week
+ */
+export const GetWeekdayStatsResponseItem = zod.object({
+  "day": zod.string(),
+  "count": zod.number()
+})
+export const GetWeekdayStatsResponse = zod.array(GetWeekdayStatsResponseItem)
+
+
+/**
+ * @summary Get products not bought recently
+ */
+export const GetNotRecentlyBoughtResponseItem = zod.object({
+  "name": zod.string(),
+  "categoryName": zod.string().nullable(),
+  "lastCheckedAt": zod.coerce.date(),
+  "daysSince": zod.number()
+})
+export const GetNotRecentlyBoughtResponse = zod.array(GetNotRecentlyBoughtResponseItem)
+
+

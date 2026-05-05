@@ -21,6 +21,7 @@ import type {
 
 import type {
   Category,
+  CategoryStat,
   CreateCategoryBody,
   CreateItemBody,
   CreateListBody,
@@ -28,10 +29,14 @@ import type {
   HealthStatus,
   Item,
   List,
+  NotRecentlyBoughtStat,
+  ProductStat,
+  StatsOverview,
   TransferItemBody,
   UpdateCategoryBody,
   UpdateItemBody,
-  UpdateListBody
+  UpdateListBody,
+  WeekdayStat
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1066,4 +1071,466 @@ export const useDeleteCategory = <TError = ErrorType<ErrorResponse>,
       > => {
       return useMutation(getDeleteCategoryMutationOptions(options));
     }
+
+export const getGetStatsOverviewUrl = () => {
+
+
+
+
+  return `/api/stats/overview`
+}
+
+/**
+ * @summary Get statistics overview
+ */
+export const getStatsOverview = async ( options?: RequestInit): Promise<StatsOverview> => {
+
+  return customFetch<StatsOverview>(getGetStatsOverviewUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetStatsOverviewQueryKey = () => {
+    return [
+    `/api/stats/overview`
+    ] as const;
+    }
+
+
+export const getGetStatsOverviewQueryOptions = <TData = Awaited<ReturnType<typeof getStatsOverview>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStatsOverview>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetStatsOverviewQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStatsOverview>>> = ({ signal }) => getStatsOverview({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStatsOverview>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetStatsOverviewQueryResult = NonNullable<Awaited<ReturnType<typeof getStatsOverview>>>
+export type GetStatsOverviewQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get statistics overview
+ */
+
+export function useGetStatsOverview<TData = Awaited<ReturnType<typeof getStatsOverview>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStatsOverview>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetStatsOverviewQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetTopProductsUrl = () => {
+
+
+
+
+  return `/api/stats/top-products`
+}
+
+/**
+ * @summary Get most purchased products
+ */
+export const getTopProducts = async ( options?: RequestInit): Promise<ProductStat[]> => {
+
+  return customFetch<ProductStat[]>(getGetTopProductsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTopProductsQueryKey = () => {
+    return [
+    `/api/stats/top-products`
+    ] as const;
+    }
+
+
+export const getGetTopProductsQueryOptions = <TData = Awaited<ReturnType<typeof getTopProducts>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTopProducts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTopProductsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTopProducts>>> = ({ signal }) => getTopProducts({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTopProducts>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetTopProductsQueryResult = NonNullable<Awaited<ReturnType<typeof getTopProducts>>>
+export type GetTopProductsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get most purchased products
+ */
+
+export function useGetTopProducts<TData = Awaited<ReturnType<typeof getTopProducts>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTopProducts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetTopProductsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetAllProductStatsUrl = () => {
+
+
+
+
+  return `/api/stats/products`
+}
+
+/**
+ * @summary Get all products with full statistics
+ */
+export const getAllProductStats = async ( options?: RequestInit): Promise<ProductStat[]> => {
+
+  return customFetch<ProductStat[]>(getGetAllProductStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAllProductStatsQueryKey = () => {
+    return [
+    `/api/stats/products`
+    ] as const;
+    }
+
+
+export const getGetAllProductStatsQueryOptions = <TData = Awaited<ReturnType<typeof getAllProductStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAllProductStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAllProductStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAllProductStats>>> = ({ signal }) => getAllProductStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAllProductStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAllProductStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getAllProductStats>>>
+export type GetAllProductStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get all products with full statistics
+ */
+
+export function useGetAllProductStats<TData = Awaited<ReturnType<typeof getAllProductStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAllProductStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAllProductStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetCategoryStatsUrl = () => {
+
+
+
+
+  return `/api/stats/categories`
+}
+
+/**
+ * @summary Get purchase statistics per category
+ */
+export const getCategoryStats = async ( options?: RequestInit): Promise<CategoryStat[]> => {
+
+  return customFetch<CategoryStat[]>(getGetCategoryStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCategoryStatsQueryKey = () => {
+    return [
+    `/api/stats/categories`
+    ] as const;
+    }
+
+
+export const getGetCategoryStatsQueryOptions = <TData = Awaited<ReturnType<typeof getCategoryStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCategoryStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoryStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategoryStats>>> = ({ signal }) => getCategoryStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategoryStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCategoryStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getCategoryStats>>>
+export type GetCategoryStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get purchase statistics per category
+ */
+
+export function useGetCategoryStats<TData = Awaited<ReturnType<typeof getCategoryStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCategoryStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCategoryStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetWeekdayStatsUrl = () => {
+
+
+
+
+  return `/api/stats/weekdays`
+}
+
+/**
+ * @summary Get purchase distribution by day of week
+ */
+export const getWeekdayStats = async ( options?: RequestInit): Promise<WeekdayStat[]> => {
+
+  return customFetch<WeekdayStat[]>(getGetWeekdayStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetWeekdayStatsQueryKey = () => {
+    return [
+    `/api/stats/weekdays`
+    ] as const;
+    }
+
+
+export const getGetWeekdayStatsQueryOptions = <TData = Awaited<ReturnType<typeof getWeekdayStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWeekdayStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetWeekdayStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getWeekdayStats>>> = ({ signal }) => getWeekdayStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWeekdayStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetWeekdayStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getWeekdayStats>>>
+export type GetWeekdayStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get purchase distribution by day of week
+ */
+
+export function useGetWeekdayStats<TData = Awaited<ReturnType<typeof getWeekdayStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getWeekdayStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetWeekdayStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetNotRecentlyBoughtUrl = () => {
+
+
+
+
+  return `/api/stats/not-recently-bought`
+}
+
+/**
+ * @summary Get products not bought recently
+ */
+export const getNotRecentlyBought = async ( options?: RequestInit): Promise<NotRecentlyBoughtStat[]> => {
+
+  return customFetch<NotRecentlyBoughtStat[]>(getGetNotRecentlyBoughtUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNotRecentlyBoughtQueryKey = () => {
+    return [
+    `/api/stats/not-recently-bought`
+    ] as const;
+    }
+
+
+export const getGetNotRecentlyBoughtQueryOptions = <TData = Awaited<ReturnType<typeof getNotRecentlyBought>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNotRecentlyBought>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNotRecentlyBoughtQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNotRecentlyBought>>> = ({ signal }) => getNotRecentlyBought({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNotRecentlyBought>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetNotRecentlyBoughtQueryResult = NonNullable<Awaited<ReturnType<typeof getNotRecentlyBought>>>
+export type GetNotRecentlyBoughtQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get products not bought recently
+ */
+
+export function useGetNotRecentlyBought<TData = Awaited<ReturnType<typeof getNotRecentlyBought>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNotRecentlyBought>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetNotRecentlyBoughtQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 

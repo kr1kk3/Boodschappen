@@ -80,3 +80,42 @@ export interface TransferItemBody {
   action: TransferItemBodyAction;
 }
 
+export interface StatsOverview {
+  totalChecked: number;
+  uniqueProducts: number;
+  /** @nullable */
+  favoriteCategory: string | null;
+  /** @nullable */
+  lastShoppingDate: string | null;
+  weeklyAverage: number;
+  totalLists: number;
+}
+
+export interface ProductStat {
+  name: string;
+  /** @nullable */
+  categoryName: string | null;
+  count: number;
+  lastCheckedAt: string;
+  lists: string[];
+}
+
+export interface CategoryStat {
+  name: string;
+  count: number;
+  percentage: number;
+}
+
+export interface WeekdayStat {
+  day: string;
+  count: number;
+}
+
+export interface NotRecentlyBoughtStat {
+  name: string;
+  /** @nullable */
+  categoryName: string | null;
+  lastCheckedAt: string;
+  daysSince: number;
+}
+
