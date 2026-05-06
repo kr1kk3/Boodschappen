@@ -18,6 +18,8 @@ tags:
     description: Item operations
   - name: stats
     description: Statistics operations
+  - name: recipes
+    description: AI recipe suggestions
 paths:
   /healthz:
     get:
@@ -407,6 +409,19 @@ paths:
                 items:
                   $ref: "#/components/schemas/WeekdayStat"
 
+  /recipes/suggestions:
+    get:
+      operationId: getRecipeSuggestions
+      tags: [recipes]
+      summary: Get AI-generated recipe suggestions based on current list ingredients
+      responses:
+        "200":
+          description: Recipe suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecipeSuggestionsResponse"
+
   /stats/not-recently-bought:
     get:
       operationId: getNotRecentlyBought
@@ -648,3 +663,66 @@ components:
         - categoryName
         - lastCheckedAt
         - daysSince
+
+    RecipeIngredient:
+      type: object
+      properties:
+        name:
+          type: string
+        available:
+          type: boolean
+      required:
+        - name
+        - available
+
+    Recipe:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: string
+        servings:
+          type: integer
+        isVegetarian:
+          type: boolean
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecipeIngredient"
+        matchScore:
+          type: integer
+          description: Number of available ingredients that match
+        ahUrl:
+          type: string
+          description: Search URL on AH Allerhande
+        libelleUrl:
+          type: string
+          description: Search URL on Libelle Lekker
+      required:
+        - title
+        - description
+        - duration
+        - servings
+        - isVegetarian
+        - ingredients
+        - matchScore
+        - ahUrl
+        - libelleUrl
+
+    RecipeSuggestionsResponse:
+      type: object
+      properties:
+        recipes:
+          type: array
+          items:
+            $ref: "#/components/schemas/Recipe"
+        usedIngredients:
+          type: array
+          items:
+            type: string
+      required:
+        - recipes
+        - usedIngredients

@@ -31,6 +31,7 @@ import type {
   List,
   NotRecentlyBoughtStat,
   ProductStat,
+  RecipeSuggestionsResponse,
   StatsOverview,
   TransferItemBody,
   UpdateCategoryBody,
@@ -1445,6 +1446,83 @@ export function useGetWeekdayStats<TData = Awaited<ReturnType<typeof getWeekdayS
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetWeekdayStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetRecipeSuggestionsUrl = () => {
+
+
+
+
+  return `/api/recipes/suggestions`
+}
+
+/**
+ * @summary Get AI-generated recipe suggestions based on current list ingredients
+ */
+export const getRecipeSuggestions = async ( options?: RequestInit): Promise<RecipeSuggestionsResponse> => {
+
+  return customFetch<RecipeSuggestionsResponse>(getGetRecipeSuggestionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRecipeSuggestionsQueryKey = () => {
+    return [
+    `/api/recipes/suggestions`
+    ] as const;
+    }
+
+
+export const getGetRecipeSuggestionsQueryOptions = <TData = Awaited<ReturnType<typeof getRecipeSuggestions>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRecipeSuggestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRecipeSuggestionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRecipeSuggestions>>> = ({ signal }) => getRecipeSuggestions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRecipeSuggestions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetRecipeSuggestionsQueryResult = NonNullable<Awaited<ReturnType<typeof getRecipeSuggestions>>>
+export type GetRecipeSuggestionsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get AI-generated recipe suggestions based on current list ingredients
+ */
+
+export function useGetRecipeSuggestions<TData = Awaited<ReturnType<typeof getRecipeSuggestions>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getRecipeSuggestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetRecipeSuggestionsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

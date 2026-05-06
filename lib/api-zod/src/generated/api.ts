@@ -257,6 +257,28 @@ export const GetWeekdayStatsResponse = zod.array(GetWeekdayStatsResponseItem)
 
 
 /**
+ * @summary Get AI-generated recipe suggestions based on current list ingredients
+ */
+export const GetRecipeSuggestionsResponse = zod.object({
+  "recipes": zod.array(zod.object({
+  "title": zod.string(),
+  "description": zod.string(),
+  "duration": zod.string(),
+  "servings": zod.number(),
+  "isVegetarian": zod.boolean(),
+  "ingredients": zod.array(zod.object({
+  "name": zod.string(),
+  "available": zod.boolean()
+})),
+  "matchScore": zod.number().describe('Number of available ingredients that match'),
+  "ahUrl": zod.string().describe('Search URL on AH Allerhande'),
+  "libelleUrl": zod.string().describe('Search URL on Libelle Lekker')
+})),
+  "usedIngredients": zod.array(zod.string())
+})
+
+
+/**
  * @summary Get products not bought recently
  */
 export const GetNotRecentlyBoughtResponseItem = zod.object({

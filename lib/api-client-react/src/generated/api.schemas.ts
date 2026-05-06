@@ -119,3 +119,28 @@ export interface NotRecentlyBoughtStat {
   daysSince: number;
 }
 
+export interface RecipeIngredient {
+  name: string;
+  available: boolean;
+}
+
+export interface Recipe {
+  title: string;
+  description: string;
+  duration: string;
+  servings: number;
+  isVegetarian: boolean;
+  ingredients: RecipeIngredient[];
+  /** Number of available ingredients that match */
+  matchScore: number;
+  /** Search URL on AH Allerhande */
+  ahUrl: string;
+  /** Search URL on Libelle Lekker */
+  libelleUrl: string;
+}
+
+export interface RecipeSuggestionsResponse {
+  recipes: Recipe[];
+  usedIngredients: string[];
+}
+

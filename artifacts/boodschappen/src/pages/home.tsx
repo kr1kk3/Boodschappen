@@ -58,7 +58,7 @@ export default function Home() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Boodschappen</h1>
         </div>
 
-        <div className="flex p-1 bg-muted rounded-xl w-full max-w-sm">
+        <div className="flex p-1 bg-muted rounded-xl w-full max-w-md">
           <Button 
             variant="default" 
             className="flex-1 rounded-lg shadow-sm"
@@ -71,6 +71,13 @@ export default function Home() {
             onClick={() => setLocation("/statistieken")}
           >
             Statistieken
+          </Button>
+          <Button
+            variant="ghost"
+            className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
+            onClick={() => setLocation("/recepten")}
+          >
+            Recepten
           </Button>
         </div>
       </header>
