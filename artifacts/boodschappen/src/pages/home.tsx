@@ -59,14 +59,21 @@ export default function Home() {
         </div>
 
         <div className="flex p-1 bg-muted rounded-xl w-full max-w-md">
-          <Button 
-            variant="default" 
+          <Button
+            variant="ghost"
+            className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
+            onClick={() => setLocation("/")}
+          >
+            Maaltijden
+          </Button>
+          <Button
+            variant="default"
             className="flex-1 rounded-lg shadow-sm"
           >
-            Lijsten
+            Boodschappen
           </Button>
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
             onClick={() => setLocation("/statistieken")}
           >

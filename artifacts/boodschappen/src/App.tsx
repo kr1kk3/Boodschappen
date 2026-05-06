@@ -6,15 +6,18 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import ListPage from "@/pages/list";
 import Stats from "@/pages/stats";
+import Maaltijden from "@/pages/maaltijden";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Maaltijden} />
+      <Route path="/boodschappen" component={Home} />
       <Route path="/statistieken" component={Stats} />
       <Route path="/lists/:id" component={ListPage} />
+      <Route path="/maaltijden" component={Maaltijden} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -191,6 +191,7 @@ export const GetStatsOverviewResponse = zod.object({
   lastShoppingDate: zod.coerce.date().nullable(),
   weeklyAverage: zod.number(),
   totalLists: zod.number(),
+  favoriteMeal: zod.string().nullable(),
 });
 
 /**
@@ -237,6 +238,60 @@ export const GetWeekdayStatsResponseItem = zod.object({
   count: zod.number(),
 });
 export const GetWeekdayStatsResponse = zod.array(GetWeekdayStatsResponseItem);
+
+/**
+ * @summary Get all meals
+ */
+export const GetMealsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  checked: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+export const GetMealsResponse = zod.array(GetMealsResponseItem);
+
+/**
+ * @summary Create a new meal
+ */
+export const CreateMealBody = zod.object({
+  name: zod.string(),
+});
+
+/**
+ * @summary Update a meal
+ */
+export const UpdateMealParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateMealBody = zod.object({
+  name: zod.string().optional(),
+  checked: zod.boolean().optional(),
+});
+
+export const UpdateMealResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  checked: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a meal
+ */
+export const DeleteMealParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Get all meal history stats
+ */
+export const GetMealStatsResponseItem = zod.object({
+  name: zod.string(),
+  count: zod.number(),
+  lastCookedAt: zod.coerce.date(),
+});
+export const GetMealStatsResponse = zod.array(GetMealStatsResponseItem);
 
 /**
  * @summary Get products not bought recently

@@ -80,6 +80,28 @@ export interface TransferItemBody {
   action: TransferItemBodyAction;
 }
 
+export interface Meal {
+  id: number;
+  name: string;
+  checked: boolean;
+  createdAt: string;
+}
+
+export interface CreateMealBody {
+  name: string;
+}
+
+export interface UpdateMealBody {
+  name?: string;
+  checked?: boolean;
+}
+
+export interface MealStat {
+  name: string;
+  count: number;
+  lastCookedAt: string;
+}
+
 export interface StatsOverview {
   totalChecked: number;
   uniqueProducts: number;
@@ -89,6 +111,8 @@ export interface StatsOverview {
   lastShoppingDate: string | null;
   weeklyAverage: number;
   totalLists: number;
+  /** @nullable */
+  favoriteMeal: string | null;
 }
 
 export interface ProductStat {

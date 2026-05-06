@@ -41,19 +41,19 @@ Vereiste env vars: `DATABASE_URL`, `SESSION_SECRET`, `PORT`, `BASE_PATH`
 - **Real-time sync via polling**: frontend pollt elke 3s (refetchInterval) voor shared list sync
 - **Move/copy**: items verplaatsen of kopiëren tussen lijsten via POST /items/:id/transfer
 - **Purchase history**: elke check-off schrijft een snapshot naar `purchase_history` (naam, categorie, lijst, tijdstip); stats routes lezen hieruit
-- **AI recepten**: `artifacts/api-server/src/routes/recipes.ts` roept OpenAI aan (gpt-5) met unchecked ingrediënten; resultaat 10 min gecached in memory
+- **Maaltijdgeschiedenis**: afvinken in "Wat schaft de pot?" schrijft naar `meal_history` (naam, tijdstip); basis voor favoriet gerecht en "Alle gerechten" tab
 
 ## Product
 
+- **"Wat schaft de pot?"** tab (startpagina): één doorlopende maaltijdenlijst, alfabetisch, afvinken = gekookt (opgeslagen in meal_history)
 - Meerdere boodschappenlijsten aanmaken, hernoemen en verwijderen
 - Producten toevoegen met automatische categoriebepaling (Dutch keywords)
 - Sorteren op naam of categorie (niet-afgevinkte items)
 - Afgevinkte items altijd onderaan, lichtgrijs, alfabetisch gesorteerd
 - Producten verplaatsen of kopiëren naar een andere lijst
 - Iedereen met de link kan lijsten bekijken en bewerken
-- Statistiekentab met overzicht (KPI-kaarten, top 5, weekdagverdeling, categoriegrafieken) en alle-producten-detailweergave
+- Statistiekentab: overzicht (KPI-kaarten incl. favoriet gerecht, top 5, weekdagverdeling, categoriegrafieken), alle-producten-detailweergave, alle-gerechten-detailweergave
 - "Lang niet gekocht" sectie voor producten ouder dan 14 dagen
-- Receptentab: AI genereert 5 recepten op basis van actieve lijstingrediënten, met vegetarische optie, matchscore, en links naar AH Allerhande en Libelle Lekker; server-side cache van 10 minuten
 
 ## User preferences
 

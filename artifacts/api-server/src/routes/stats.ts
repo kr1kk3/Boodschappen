@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
 import { sql, desc, count } from "drizzle-orm";
-import { db, purchaseHistoryTable, listsTable } from "@workspace/db";
+import { db, purchaseHistoryTable, listsTable, mealHistoryTable } from "@workspace/db";
 
 const router: IRouter = Router();
 
@@ -28,6 +28,16 @@ router.get("/stats/overview", async (_req, res): Promise<void> => {
 
   const [listCount] = await db.select({ total: count() }).from(listsTable);
 
+  const [favMeal] = await db
+    .select({
+      name: mealHistoryTable.mealName,
+      cnt: sql<number>`count(*)::int`,
+    })
+    .from(mealHistoryTable)
+    .groupBy(mealHistoryTable.mealName)
+    .orderBy(desc(sql`count(*)`))
+    .limit(1);
+
   // Weekly average: total purchases / weeks since first purchase
   const [firstPurchase] = await db
     .select({ firstDate: sql<string | null>`min(${purchaseHistoryTable.checkedAt})` })
@@ -48,6 +58,7 @@ router.get("/stats/overview", async (_req, res): Promise<void> => {
     lastShoppingDate: totals.lastShoppingDate ?? null,
     weeklyAverage,
     totalLists: listCount?.total ?? 0,
+    favoriteMeal: favMeal?.name ?? null,
   });
 });
 
@@ -140,6 +151,26 @@ router.get("/stats/weekdays", async (_req, res): Promise<void> => {
   const result = DUTCH_DAYS.map((day, i) => ({
     day,
     count: dowMap.get(i) ?? 0,
+  }));
+
+  res.json(result);
+});
+
+router.get("/stats/meals", async (_req, res): Promise<void> => {
+  const rows = await db
+    .select({
+      name: sql<string>`lower(${mealHistoryTable.mealName})`,
+      count: sql<number>`count(*)::int`,
+      lastCookedAt: sql<string>`max(${mealHistoryTable.cookedAt})`,
+    })
+    .from(mealHistoryTable)
+    .groupBy(sql`lower(${mealHistoryTable.mealName})`)
+    .orderBy(desc(sql`count(*)`));
+
+  const result = rows.map((r) => ({
+    name: r.name.charAt(0).toUpperCase() + r.name.slice(1),
+    count: r.count,
+    lastCookedAt: r.lastCookedAt,
   }));
 
   res.json(result);

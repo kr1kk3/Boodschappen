@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { format } from "date-fns";
 import { nl } from "date-fns/locale";
-import { ShoppingBasket, TrendingUp, Calendar, Hash, Tag, List as ListIcon, Clock, AlertTriangle, ArrowRight } from "lucide-react";
+import { ShoppingBasket, TrendingUp, Calendar, Hash, Tag, List as ListIcon, Clock, AlertTriangle, ArrowRight, UtensilsCrossed } from "lucide-react";
 import { 
   useGetStatsOverview,
   getGetStatsOverviewQueryKey,
@@ -15,7 +15,9 @@ import {
   useGetWeekdayStats,
   getGetWeekdayStatsQueryKey,
   useGetNotRecentlyBought,
-  getGetNotRecentlyBoughtQueryKey
+  getGetNotRecentlyBoughtQueryKey,
+  useGetMealStats,
+  getGetMealStatsQueryKey,
 } from "@workspace/api-client-react";
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -39,6 +41,7 @@ export default function Stats() {
   const { data: categoryStats } = useGetCategoryStats({ query: { queryKey: getGetCategoryStatsQueryKey() } });
   const { data: weekdayStats } = useGetWeekdayStats({ query: { queryKey: getGetWeekdayStatsQueryKey() } });
   const { data: notRecentlyBought } = useGetNotRecentlyBought({ query: { queryKey: getGetNotRecentlyBoughtQueryKey() } });
+  const { data: mealStats } = useGetMealStats({ query: { queryKey: getGetMealStatsQueryKey() } });
 
   const [isNotBoughtOpen, setIsNotBoughtOpen] = useState(false);
 
@@ -58,7 +61,14 @@ export default function Stats() {
             className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
             onClick={() => setLocation("/")}
           >
-            Lijsten
+            Maaltijden
+          </Button>
+          <Button
+            variant="ghost"
+            className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
+            onClick={() => setLocation("/boodschappen")}
+          >
+            Boodschappen
           </Button>
           <Button
             variant="default"
@@ -70,9 +80,10 @@ export default function Stats() {
       </header>
 
       <Tabs defaultValue="overzicht" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 mb-8 rounded-xl h-12 bg-card">
+        <TabsList className="grid w-full grid-cols-3 mb-8 rounded-xl h-12 bg-card">
           <TabsTrigger value="overzicht" className="rounded-lg h-10 data-[state=active]:shadow-sm">Overzicht</TabsTrigger>
           <TabsTrigger value="producten" className="rounded-lg h-10 data-[state=active]:shadow-sm">Alle Producten</TabsTrigger>
+          <TabsTrigger value="gerechten" className="rounded-lg h-10 data-[state=active]:shadow-sm">Alle Gerechten</TabsTrigger>
         </TabsList>
         
         <TabsContent value="overzicht" className="space-y-6">
@@ -138,6 +149,18 @@ export default function Stats() {
                 </div>
                 <div className="text-xl font-bold">
                   {overview?.lastShoppingDate ? format(new Date(overview.lastShoppingDate), "d MMM yyyy", { locale: nl }) : "Nooit"}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl border-0 shadow-sm">
+              <CardContent className="p-5 flex flex-col justify-center">
+                <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                  <UtensilsCrossed size={16} />
+                  <span className="text-sm font-medium">Favoriet gerecht</span>
+                </div>
+                <div className="text-xl font-bold truncate" title={overview?.favoriteMeal || "Geen"}>
+                  {overview?.favoriteMeal || "Geen"}
                 </div>
               </CardContent>
             </Card>
@@ -314,6 +337,43 @@ export default function Stats() {
                     <tr>
                       <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
                         Geen producten gevonden.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="gerechten" className="space-y-4">
+          <Card className="rounded-2xl border-0 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-muted/50 text-muted-foreground text-xs uppercase font-medium">
+                  <tr>
+                    <th className="px-4 py-3 rounded-tl-xl">Gerecht</th>
+                    <th className="px-4 py-3">Aantal keer gekookt</th>
+                    <th className="px-4 py-3 rounded-tr-xl">Laatste keer</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/50">
+                  {mealStats && mealStats.length > 0 ? (
+                    mealStats.map((meal, idx) => (
+                      <tr key={idx} className="hover:bg-muted/30 transition-colors">
+                        <td className="px-4 py-3 font-medium">{meal.name}</td>
+                        <td className="px-4 py-3">
+                          <Badge variant="secondary">{meal.count}x</Badge>
+                        </td>
+                        <td className="px-4 py-3 text-muted-foreground">
+                          {format(new Date(meal.lastCookedAt), "d MMM yyyy", { locale: nl })}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                        Nog geen gerechten gekookt. Vink een gerecht af in "Wat schaft de pot?" om het hier te zien.
                       </td>
                     </tr>
                   )}

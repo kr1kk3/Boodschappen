@@ -22,10 +22,13 @@ import type {
   CreateCategoryBody,
   CreateItemBody,
   CreateListBody,
+  CreateMealBody,
   ErrorResponse,
   HealthStatus,
   Item,
   List,
+  Meal,
+  MealStat,
   NotRecentlyBoughtStat,
   ProductStat,
   StatsOverview,
@@ -33,6 +36,7 @@ import type {
   UpdateCategoryBody,
   UpdateItemBody,
   UpdateListBody,
+  UpdateMealBody,
   WeekdayStat,
 } from "./api.schemas";
 
@@ -1572,6 +1576,403 @@ export function useGetWeekdayStats<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getGetWeekdayStatsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Get all meals
+ */
+export const getGetMealsUrl = () => {
+  return `/api/meals`;
+};
+
+export const getMeals = async (options?: RequestInit): Promise<Meal[]> => {
+  return customFetch<Meal[]>(getGetMealsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetMealsQueryKey = () => {
+  return [`/api/meals`] as const;
+};
+
+export const getGetMealsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getMeals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getMeals>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetMealsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getMeals>>> = ({
+    signal,
+  }) => getMeals({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getMeals>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetMealsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getMeals>>
+>;
+export type GetMealsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get all meals
+ */
+
+export function useGetMeals<
+  TData = Awaited<ReturnType<typeof getMeals>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getMeals>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetMealsQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Create a new meal
+ */
+export const getCreateMealUrl = () => {
+  return `/api/meals`;
+};
+
+export const createMeal = async (
+  createMealBody: CreateMealBody,
+  options?: RequestInit,
+): Promise<Meal> => {
+  return customFetch<Meal>(getCreateMealUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createMealBody),
+  });
+};
+
+export const getCreateMealMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createMeal>>,
+    TError,
+    { data: BodyType<CreateMealBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createMeal>>,
+  TError,
+  { data: BodyType<CreateMealBody> },
+  TContext
+> => {
+  const mutationKey = ["createMeal"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createMeal>>,
+    { data: BodyType<CreateMealBody> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return createMeal(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateMealMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createMeal>>
+>;
+export type CreateMealMutationBody = BodyType<CreateMealBody>;
+export type CreateMealMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Create a new meal
+ */
+export const useCreateMeal = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createMeal>>,
+    TError,
+    { data: BodyType<CreateMealBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createMeal>>,
+  TError,
+  { data: BodyType<CreateMealBody> },
+  TContext
+> => {
+  return useMutation(getCreateMealMutationOptions(options));
+};
+
+/**
+ * @summary Update a meal
+ */
+export const getUpdateMealUrl = (id: number) => {
+  return `/api/meals/${id}`;
+};
+
+export const updateMeal = async (
+  id: number,
+  updateMealBody: UpdateMealBody,
+  options?: RequestInit,
+): Promise<Meal> => {
+  return customFetch<Meal>(getUpdateMealUrl(id), {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(updateMealBody),
+  });
+};
+
+export const getUpdateMealMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateMeal>>,
+    TError,
+    { id: number; data: BodyType<UpdateMealBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof updateMeal>>,
+  TError,
+  { id: number; data: BodyType<UpdateMealBody> },
+  TContext
+> => {
+  const mutationKey = ["updateMeal"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updateMeal>>,
+    { id: number; data: BodyType<UpdateMealBody> }
+  > = (props) => {
+    const { id, data } = props ?? {};
+
+    return updateMeal(id, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type UpdateMealMutationResult = NonNullable<
+  Awaited<ReturnType<typeof updateMeal>>
+>;
+export type UpdateMealMutationBody = BodyType<UpdateMealBody>;
+export type UpdateMealMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Update a meal
+ */
+export const useUpdateMeal = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updateMeal>>,
+    TError,
+    { id: number; data: BodyType<UpdateMealBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updateMeal>>,
+  TError,
+  { id: number; data: BodyType<UpdateMealBody> },
+  TContext
+> => {
+  return useMutation(getUpdateMealMutationOptions(options));
+};
+
+/**
+ * @summary Delete a meal
+ */
+export const getDeleteMealUrl = (id: number) => {
+  return `/api/meals/${id}`;
+};
+
+export const deleteMeal = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(getDeleteMealUrl(id), {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const getDeleteMealMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteMeal>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof deleteMeal>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const mutationKey = ["deleteMeal"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deleteMeal>>,
+    { id: number }
+  > = (props) => {
+    const { id } = props ?? {};
+
+    return deleteMeal(id, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type DeleteMealMutationResult = NonNullable<
+  Awaited<ReturnType<typeof deleteMeal>>
+>;
+
+export type DeleteMealMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Delete a meal
+ */
+export const useDeleteMeal = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deleteMeal>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deleteMeal>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  return useMutation(getDeleteMealMutationOptions(options));
+};
+
+/**
+ * @summary Get all meal history stats
+ */
+export const getGetMealStatsUrl = () => {
+  return `/api/stats/meals`;
+};
+
+export const getMealStats = async (
+  options?: RequestInit,
+): Promise<MealStat[]> => {
+  return customFetch<MealStat[]>(getGetMealStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetMealStatsQueryKey = () => {
+  return [`/api/stats/meals`] as const;
+};
+
+export const getGetMealStatsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getMealStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMealStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetMealStatsQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getMealStats>>> = ({
+    signal,
+  }) => getMealStats({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getMealStats>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetMealStatsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getMealStats>>
+>;
+export type GetMealStatsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get all meal history stats
+ */
+
+export function useGetMealStats<
+  TData = Awaited<ReturnType<typeof getMealStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getMealStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetMealStatsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

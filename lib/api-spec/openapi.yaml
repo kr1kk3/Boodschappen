@@ -18,6 +18,8 @@ tags:
     description: Item operations
   - name: stats
     description: Statistics operations
+  - name: meals
+    description: Meal plan operations
 paths:
   /healthz:
     get:
@@ -407,6 +409,91 @@ paths:
                 items:
                   $ref: "#/components/schemas/WeekdayStat"
 
+  /meals:
+    get:
+      operationId: getMeals
+      tags: [meals]
+      summary: Get all meals
+      responses:
+        "200":
+          description: List of meals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Meal"
+    post:
+      operationId: createMeal
+      tags: [meals]
+      summary: Create a new meal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMealBody"
+      responses:
+        "201":
+          description: Created meal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meal"
+
+  /meals/{id}:
+    patch:
+      operationId: updateMeal
+      tags: [meals]
+      summary: Update a meal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMealBody"
+      responses:
+        "200":
+          description: Updated meal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meal"
+    delete:
+      operationId: deleteMeal
+      tags: [meals]
+      summary: Delete a meal
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /stats/meals:
+    get:
+      operationId: getMealStats
+      tags: [stats]
+      summary: Get all meal history stats
+      responses:
+        "200":
+          description: All meal stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MealStat"
+
   /stats/not-recently-bought:
     get:
       operationId: getNotRecentlyBought
@@ -559,6 +646,55 @@ components:
         - targetListId
         - action
 
+    Meal:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        checked:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - checked
+        - createdAt
+
+    CreateMealBody:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+
+    UpdateMealBody:
+      type: object
+      properties:
+        name:
+          type: string
+        checked:
+          type: boolean
+
+    MealStat:
+      type: object
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+        lastCookedAt:
+          type: string
+          format: date-time
+      required:
+        - name
+        - count
+        - lastCookedAt
+
     StatsOverview:
       type: object
       properties:
@@ -575,6 +711,8 @@ components:
           type: number
         totalLists:
           type: integer
+        favoriteMeal:
+          type: ["string", "null"]
       required:
         - totalChecked
         - uniqueProducts
@@ -582,6 +720,7 @@ components:
         - lastShoppingDate
         - weeklyAverage
         - totalLists
+        - favoriteMeal
 
     ProductStat:
       type: object
