@@ -72,13 +72,6 @@ export default function Home() {
           >
             Statistieken
           </Button>
-          <Button
-            variant="ghost"
-            className="flex-1 rounded-lg text-muted-foreground hover:text-foreground"
-            onClick={() => setLocation("/recepten")}
-          >
-            Recepten
-          </Button>
         </div>
       </header>
 
